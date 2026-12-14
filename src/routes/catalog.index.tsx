@@ -13,6 +13,7 @@ import type { SportId } from "@/data/types";
 type Search = { sport?: string; q?: string; env?: string };
 
 export const Route = createFileRoute("/catalog/")({
+  head: () => ({ meta: [{ title: "Models · iLX" }] }),
   validateSearch: (raw: Record<string, unknown>): Search => ({
     sport: typeof raw.sport === "string" ? raw.sport : undefined,
     q: typeof raw.q === "string" ? raw.q : undefined,

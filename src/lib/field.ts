@@ -1,5 +1,6 @@
 import { models } from "@/data/models";
-import { assembliesByModel, bomByModel } from "@/data/bom";
+import { assembliesByModel } from "@/data/bom";
+import { digitsFor } from "@/data/digit-bom";
 import { etnItemLines } from "@/data/etn";
 import type { LxModel } from "@/data/types";
 
@@ -16,7 +17,9 @@ export function normalize(q: string): string {
 }
 
 function haystack(m: LxModel): string {
-  const bom = (bomByModel[m.id] ?? []).map((b) => `${b.part} ${b.item}`).join(" ");
+  const bom = digitsFor(m.id)
+    .configs.flatMap((c) => c.lines.map((l) => `${l.part} ${l.description}`))
+    .join(" ");
   const asm = (assembliesByModel[m.id] ?? []).map((a) => `${a.item} ${a.use}`).join(" ");
   const etn = etnItemLines(m.id, m.environment === "indoor")
     .map((line) => `${line.code} ${line.label}`)
@@ -34,7 +37,6 @@ function haystack(m: LxModel): string {
     ...m.displays.map((d) => `${d.label} ${d.detail}`),
     ...m.features,
     ...m.options,
-    m.digitKit?.map((d) => `${d.part} ${d.item} ${d.use}`).join(" ") ?? "",
     bom,
     asm,
     etn,
@@ -64,20 +66,17 @@ export function searchModels(query: string): LxModel[] {
   return scored.slice(0, 40).map((x) => x.m);
 }
 
-export function modelsUsingPart(part: string): { model: LxModel; qty: number; item: string }[] {
+export function modelsUsingPart(part: string): { model: LxModel; qty: number | null; item: string }[] {
   const needle = part.trim().toLowerCase();
   if (needle.length < 3) return [];
-  const hits: { model: LxModel; qty: number; item: string }[] = [];
+  const hits: { model: LxModel; qty: number | null; item: string }[] = [];
   for (const m of models) {
-    for (const line of bomByModel[m.id] ?? []) {
-      const blob = `${line.part} ${line.item}`.toLowerCase();
-      if (blob.includes(needle) || normalize(line.part).includes(normalize(needle))) {
-        hits.push({ model: m, qty: line.qty, item: line.item });
-      }
-    }
-    for (const k of m.digitKit ?? []) {
-      if (`${k.part} ${k.item}`.toLowerCase().includes(needle)) {
-        hits.push({ model: m, qty: k.qty, item: k.item });
+    for (const config of digitsFor(m.id).configs) {
+      for (const line of config.lines) {
+        const blob = `${line.part} ${line.description}`.toLowerCase();
+        if (blob.includes(needle) || normalize(line.part).includes(normalize(needle))) {
+          hits.push({ model: m, qty: line.qty, item: `${line.description} · ${config.name}` });
+        }
       }
     }
     for (const line of etnItemLines(m.id, m.environment === "indoor")) {

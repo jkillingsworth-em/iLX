@@ -7,6 +7,7 @@ import { BoardPhoto } from "@/components/lx/board-photo";
 type Search = { a?: string; b?: string; c?: string };
 
 export const Route = createFileRoute("/compare")({
+  head: () => ({ meta: [{ title: "Compare · iLX" }] }),
   validateSearch: (raw: Record<string, unknown>): Search => ({
     a: typeof raw.a === "string" ? raw.a : undefined,
     b: typeof raw.b === "string" ? raw.b : undefined,

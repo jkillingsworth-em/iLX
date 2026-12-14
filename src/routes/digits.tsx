@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { modelsUsingPart } from "@/lib/field";
-import { bomByModel } from "@/data/bom";
+import { allDigitLines } from "@/data/digit-bom";
 import { Input } from "@/components/ui/input";
 import { Page } from "@/components/site/page";
 import { sportLabels } from "@/data/glossary";
@@ -9,6 +9,7 @@ import { sportLabels } from "@/data/glossary";
 type Search = { q?: string };
 
 export const Route = createFileRoute("/digits")({
+  head: () => ({ meta: [{ title: "Digit BOM · iLX" }] }),
   validateSearch: (raw: Record<string, unknown>): Search => ({
     q: typeof raw.q === "string" ? raw.q : undefined,
   }),
@@ -20,15 +21,15 @@ function DigitsPage() {
   const navigate = Route.useNavigate();
   const [q, setQ] = useState(search.q ?? "");
   const hits = useMemo(() => modelsUsingPart(q), [q]);
-  const partCount = Object.values(bomByModel).reduce((n, rows) => n + rows.length, 0);
+  const partCount = useMemo(() => allDigitLines().length, []);
 
   return (
     <Page>
       <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">BOM</p>
       <h1 className="mt-1 font-display text-3xl tracking-tight">Models by item code</h1>
       <p className="mt-2 max-w-xl text-sm text-muted">
-        {partCount ? `${partCount} face-digit lines, plus ETN item codes.` : "BOM table loading."}{" "}
-        Type a full item code. Outdoor red and amber are different codes. Indoor digits are a separate list.
+        {partCount} digit lines from the model digit lookup sheet, red and amber, plus ETN item codes.
+        Type a part number (563-20-1010) or a description (15IN FULL DIGIT).
       </p>
       <Input
         className="mt-4"
@@ -59,7 +60,7 @@ function DigitsPage() {
                     {sportLabels[h.model.sport]} · {h.item}
                   </span>
                 </span>
-                <span className="font-mono text-sm tabular-nums">{h.qty}×</span>
+                <span className="font-mono text-sm tabular-nums">{h.qty == null ? "qty ?" : `${h.qty}×`}</span>
               </Link>
             </li>
           ))

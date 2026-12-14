@@ -329,7 +329,7 @@ export const models: LxModel[] = [
       "Data cable up to 1,000 ft",
       "Conformal-coated LED boards"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx1062/",
+    "productUrl": "https://www.electro-mech.com/baseball/scoreboard-lx1062/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -389,7 +389,7 @@ export const models: LxModel[] = [
       "Data cable up to 1,000 ft",
       "Conformal-coated LED boards"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx1064/",
+    "productUrl": "https://www.electro-mech.com/baseball/scoreboard-lx1064/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
     "weightLb": 90,
@@ -523,7 +523,7 @@ export const models: LxModel[] = [
       "Data cable up to 1,000 ft",
       "Conformal-coated LED boards"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx1118/",
+    "productUrl": "https://www.electro-mech.com/baseball/scoreboard-lx1118/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -6531,7 +6531,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx2120/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx2120/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -6589,7 +6589,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx2150/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx2150/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -6647,7 +6647,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx2158/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx2158/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -6705,7 +6705,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx2160/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx2160/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -6763,7 +6763,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx2170/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx2170/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
     "weightLb": 30,
@@ -6824,7 +6824,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/football/scoreboard-lx2180/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx2180/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -11074,7 +11074,7 @@ export const models: LxModel[] = [
       "Data cable up to 1,000 ft",
       "Conformal-coated LED boards"
     ],
-    "productUrl": "https://www.electro-mech.com/soccer/scoreboard-lx6390/",
+    "productUrl": "",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -12576,7 +12576,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/hockey/scoreboard-lx7230/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx7230/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },
@@ -12647,7 +12647,7 @@ export const models: LxModel[] = [
       "Custom paint",
       "Data cable up to 1,000 ft"
     ],
-    "productUrl": "https://www.electro-mech.com/hockey/scoreboard-lx7260/",
+    "productUrl": "https://www.electro-mech.com/basketball/scoreboard-lx7260/",
     "manualUrl": "https://www.electro-mech.com/manuals/",
     "specSheetUrl": "https://www.electro-mech.com/manuals-spec-sheets/",
   },

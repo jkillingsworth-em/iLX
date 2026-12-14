@@ -5,6 +5,7 @@ import { Page, Kicker } from "@/components/site/page";
 import { SheetSection } from "@/components/sheet/sheet";
 
 export const Route = createFileRoute("/parts/")({
+  head: () => ({ meta: [{ title: "Parts · iLX" }] }),
   component: PartsPage,
 });
 

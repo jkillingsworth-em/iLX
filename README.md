@@ -8,7 +8,7 @@ Search a model, a digit P/N (`563-20-1010`), or a size. Each board has mechanica
 
 - 182 LX cabinets with official catalog photos
 - Outdoor red (catalog) plus official colorizer **amber** and **ETN** red/amber
-- Digit BOM from Drive *DIGITS PER MODEL* (Parts sheet)
+- Digit BOM (red, amber and indoor) from the model digit lookup sheet: `src/data/sources/model-digit-lookup.csv`
 - Mask assemblies, cut-sheet / manual / spec links
 - Sales ranks: empty until Sage 100 is loaded (`src/data/sales.ts`)
 - Compare, parts library, system map, digit search
@@ -30,6 +30,10 @@ $env:VITE_AUTH_ENABLED = "false"
 npm install
 npm run dev
 ```
+
+## Updating digit parts
+
+Edit `src/data/sources/model-digit-lookup.csv` (one row per model, configuration and part). The app reads it directly; nothing else holds digit part numbers. `npm test` checks the file still parses.
 
 ## Data you’ll still drop in
 
