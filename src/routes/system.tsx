@@ -5,7 +5,10 @@ import { sitePhotos } from "@/data/photos";
 import { Page, Kicker } from "@/components/site/page";
 import { LxMark, SheetSection } from "@/components/sheet/sheet";
 
-export const Route = createFileRoute("/system")({ component: SystemPage });
+export const Route = createFileRoute("/system")({
+  head: () => ({ meta: [{ title: "How it works · iLX" }] }),
+  component: SystemPage,
+});
 
 const STEPS = [
   "Keypad event becomes a data word on the CX driver.",

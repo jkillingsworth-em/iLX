@@ -1,9 +1,11 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 import { modelsById } from "@/data/models";
 import { partsById } from "@/data/parts";
-import { bomByModel, assembliesByModel } from "@/data/bom";
+import { assembliesByModel } from "@/data/bom";
+import { digitsFor } from "@/data/digit-bom";
+import { DigitBomTable } from "@/components/lx/digit-bom-table";
 import { sportLabels, environmentLabels } from "@/data/glossary";
 import { salesLines } from "@/data/sales";
 import { SPECS } from "@/data/specs";
@@ -11,13 +13,33 @@ import { MECH } from "@/data/mech";
 import { manualFor } from "@/data/manuals";
 import { ETN_BY_MODEL, etnItemLines } from "@/data/etn";
 import { VariantGallery } from "@/components/lx/variant-gallery";
-import { DocViewer } from "@/components/lx/cutsheet-viewer";
+import { DocLink } from "@/components/lx/cutsheet-viewer";
 import { Badge } from "@/components/ui/badge";
 import { Page } from "@/components/site/page";
+import { NotFound } from "@/components/lx/not-found";
 import { hasEtn, outdoorLeds } from "@/lib/field";
 import { pushRecent } from "@/lib/recent";
 
+/** "lx1750", "1750" and " LX1750 " all mean LX1750. */
+function canonicalModelId(raw: string): string {
+  const compact = raw.trim().toUpperCase().replace(/\s+/g, "");
+  return /^\d/.test(compact) ? `LX${compact}` : compact;
+}
+
 export const Route = createFileRoute("/catalog/$modelId")({
+  beforeLoad: ({ params }) => {
+    const id = canonicalModelId(params.modelId);
+    if (id !== params.modelId && modelsById[id]) {
+      throw redirect({ to: "/catalog/$modelId", params: { modelId: id }, replace: true });
+    }
+  },
+  loader: ({ params }) => {
+    if (!modelsById[params.modelId]) throw notFound();
+  },
+  head: ({ params }) => ({
+    meta: [{ title: modelsById[params.modelId] ? `${params.modelId} · iLX` : "Model not found · iLX" }],
+  }),
+  notFoundComponent: () => <NotFound what="model" />,
   component: ModelPage,
 });
 
@@ -40,7 +62,7 @@ function ModelPage() {
   const model = modelsById[modelId];
   if (!model) throw notFound();
 
-  const bom = bomByModel[model.id] ?? [];
+  const digits = digitsFor(model.id);
   const assemblies = assembliesByModel[model.id] ?? [];
   const usedParts = model.components.map((id) => partsById[id]).filter(Boolean);
   const ranks = salesLines(model.id, model.environment);
@@ -171,50 +193,7 @@ function ModelPage() {
         </div>
       ) : null}
 
-      {bom.length ? (
-        <div>
-          <h2 className="font-display text-lg tracking-wide">Digit BOM</h2>
-          <div className="mt-2 overflow-x-auto rounded-md border border-border">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-surface font-mono text-[10px] uppercase tracking-wider text-subtle">
-                <tr>
-                  <th className="px-3 py-2">Qty</th>
-                  <th className="px-3 py-2">Item</th>
-                  <th className="px-3 py-2">Part</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bom.map((line, i) => (
-                  <tr key={`${line.part}-${i}`} className="border-t border-border">
-                    <td className="px-3 py-2 font-mono tabular-nums">{line.qty}</td>
-                    <td className="px-3 py-2">{line.item}</td>
-                    <td className="px-3 py-2">
-                      {line.part ? (
-                        <Link to="/digits" search={{ q: line.part }} className="font-mono text-xs hover:underline">
-                          {line.part}
-                        </Link>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ) : model.digitKit?.length ? (
-        <div>
-          <h2 className="font-display text-lg tracking-wide">Digit kit</h2>
-          <ul className="mt-2 space-y-1 text-sm">
-            {model.digitKit.map((k) => (
-              <li key={k.part}>
-                {k.qty}× {k.item} · <span className="font-mono text-xs">{k.part}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <DigitBomTable digits={digits} />
 
       {etnFit ? (
         <div>
@@ -284,26 +263,31 @@ function ModelPage() {
         </ul>
       ) : null}
 
-      {pdfs.length ? (
-        <section className="space-y-4">
+      {pdfs.length || model.productUrl ? (
+        <section>
           <h2 className="font-display text-lg tracking-wide">Documents</h2>
-          {pdfs.map((doc) => (
-            <DocViewer key={doc.href} label={doc.label} previewHref={doc.href} openHref={doc.href} />
-          ))}
-          {model.productUrl ? (
-            <a
-              href={model.productUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex h-12 items-center justify-between rounded-md border border-border bg-surface px-3 text-sm"
-            >
-              Electro-Mech product page
-              <ExternalLink className="size-3.5 text-subtle" />
-            </a>
-          ) : null}
+          <div className="mt-2 overflow-hidden rounded-md border border-border">
+            {pdfs.map((doc) => (
+              <DocLink key={doc.href} label={doc.label} href={doc.href} note="PDF" />
+            ))}
+            {model.productUrl ? (
+              <a
+                href={model.productUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-12 items-center justify-between gap-3 px-3 py-2 text-sm hover:bg-surface"
+              >
+                Electro-Mech product page
+                <ExternalLink className="size-3.5 shrink-0 text-subtle" />
+              </a>
+            ) : null}
+          </div>
         </section>
       ) : null}
 
+      {related.length ? (
+        <h2 className="font-display text-lg tracking-wide">More {sportLabels[model.sport]}</h2>
+      ) : null}
       {related.length ? (
         <div className="flex flex-wrap gap-2">
           {related.map((m) => (

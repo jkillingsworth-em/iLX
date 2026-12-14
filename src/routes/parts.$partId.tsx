@@ -3,9 +3,17 @@ import { partsById } from "@/data/parts";
 import { models } from "@/data/models";
 import { BoardPhoto } from "@/components/lx/board-photo";
 import { Page } from "@/components/site/page";
+import { NotFound } from "@/components/lx/not-found";
 import { SheetSection, SpecRow } from "@/components/sheet/sheet";
 
 export const Route = createFileRoute("/parts/$partId")({
+  loader: ({ params }) => {
+    if (!partsById[params.partId]) throw notFound();
+  },
+  head: ({ params }) => ({
+    meta: [{ title: `${partsById[params.partId]?.name ?? "Part not found"} · iLX` }],
+  }),
+  notFoundComponent: () => <NotFound what="part" />,
   component: PartPage,
 });
 

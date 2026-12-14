@@ -265,8 +265,6 @@ export const SPECS: Record<string, SpecFile> = {
   "LX6360-ETN": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6360-ETN Spec Sheet.pdf" },
   "LX6370": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6370 Spec Sheet.pdf" },
   "LX6370-ETN": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6370-ETN Spec Sheet.pdf" },
-  "LX6390": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6390 Spec Sheet.pdf" },
-  "LX6390-ETN": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6390-ETN Spec Sheet.pdf" },
   "LX6430": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6430 Spec Sheet.pdf" },
   "LX6430-ETN": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6430-ETN Spec Sheet.pdf" },
   "LX6434": { href: "https://assets.electro-mech.com/manuals/specs/soccer/LX6434 Spec Sheet.pdf" },
