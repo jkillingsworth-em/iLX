@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { AppShell } from "@/components/lx/app-shell";
+import { StaleBuildReload } from "@/components/stale-build-reload";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "iLX";
@@ -37,6 +38,7 @@ export const Route = createRootRoute({
       </head>
       <body>
         <PreviewHostBridge />
+        <StaleBuildReload />
         <AuthProvider>
           <AppShell>
             <Outlet />
