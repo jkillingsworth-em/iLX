@@ -36,7 +36,7 @@ describe("parseDigitSheet", () => {
     const sheet = parseDigitSheet(SHEET);
     const lines = Object.values(sheet).flatMap((cs) => cs.flatMap((c) => c.lines));
     assert.equal(Object.keys(sheet).length, 181);
-    assert.equal(lines.length, 1242);
+    assert.equal(lines.length, 1243);
     for (const line of lines) assert.match(line.part, /^\d{3}-\d{2}-\d{4}$/, line.part);
     assert.deepEqual(
       sheet.LX1750.find((c) => c.name === "Red")?.lines.map((l) => [l.part, l.qty]),
